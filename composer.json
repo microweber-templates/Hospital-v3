@@ -17,7 +17,8 @@
         "base"
     ],
     "extra": {
-        "preview_url": "https://templates.microweber.com/hospital/public"
+        "preview_url": "https://templates.microweber.com/hospital/public",
+        "target-dir": "Hospital"
     },
-    "target-dir": "Hospital"
+    "license": "MIT"
 }
