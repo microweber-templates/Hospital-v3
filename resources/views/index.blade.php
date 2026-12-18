@@ -1,6 +1,7 @@
 @extends('templates.base::layouts.master')
 
 @section('head')
+<link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mw-icons-mind/line/style.css">
 <style>
     body.Hospital .navigation-holder,
     body.Hospital #footer-layout,
@@ -10,37 +11,38 @@
     .clinic a { text-decoration: none; }
     .clinic-header { background: #012d5e; position: relative; z-index: 5; }
     .clinic-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; min-height: 62px; box-sizing: border-box; position: relative; }
-    .clinic-wordmark { color: #fff; font-weight: 800; font-size: 28px; line-height: 1; white-space: nowrap; }
+    .clinic-wordmark { color: #fff; font-weight: 600; font-size: 28px; line-height: 41px; white-space: nowrap; }
     .clinic-nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; align-items: center; }
     .clinic-nav a { color: #fff; font-size: 16px; padding: 8px 12px; }
     .clinic-burger { display: none; width: 25px; height: 25px; padding: 0; border: 0; background: transparent; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; }
     .clinic-burger span { display: block; width: 25px; height: 2px; background: #fff; }
     .clinic-btn { display: inline-block; background: #3bc1f4; color: #fff; border: 0; padding: 16px 28px; font-weight: 400; font-size: 16px; }
     .clinic-btn:hover { background: #1aa8e0; color: #fff; }
-    .clinic-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: #012d5e center / cover no-repeat; position: relative; }
+    .clinic-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: left; color: #fff; background: #012d5e center / cover no-repeat; position: relative; }
     .clinic-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.51); }
-    .clinic-hero-copy { position: relative; z-index: 1; width: 100%; max-width: 920px; min-width: 0; box-sizing: border-box; padding: 80px 20px 70px; }
-    .clinic-hero h1 { color: #fff; font-size: 64px; line-height: 1.15; margin: 0 0 22px; font-weight: 700; }
+    .clinic-hero-copy { position: relative; z-index: 1; width: 100%; max-width: none; min-width: 0; box-sizing: border-box; margin: 0; padding: 80px 20px 70px; text-align: left; }
+    .clinic-hero h1 { color: #fff; font-size: 64px; line-height: 1.5; margin: 0 0 22px; font-weight: 600; text-align: left; }
     .clinic-hero h1 span { color: #3bc1f4; }
+    .clinic-hero .clinic-btn { display: inline-flex; align-items: center; justify-content: center; width: 181px; height: 58px; padding: 0; box-sizing: border-box; }
     .clinic-hero p { color: #fff; margin: 0 0 22px; font-size: 18px; }
-    .clinic-loc { margin: 48px 0 0; color: #fff; }
-    .clinic-loc i { color: #00940d; font-style: normal; margin-right: 6px; }
+    .clinic-loc { margin: 48px 0 0; color: #fff; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+    .clinic-loc i { color: #00940d; font-size: 24px; line-height: 25px; width: 24px; height: 25px; display: inline-block; text-align: center; }
     .clinic-features { background: #fff; padding: 72px 20px 40px; text-align: center; }
     .clinic-features h2 { font-size: 52px; color: #000; margin: 0 0 12px; font-weight: 700; }
     .clinic-features .clinic-lead { max-width: 760px; margin: 0 auto 36px; color: #222; }
     .clinic-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
-    .clinic-icon { color: #3bc1f4; height: 72px; display: flex; align-items: center; justify-content: center; }
-    .clinic-icon svg { width: 72px; height: 72px; fill: currentColor; }
+    .clinic-icon { color: #3bc1f4; height: 73px; display: flex; align-items: center; justify-content: center; font-size: 72px; line-height: 1; }
+    .clinic-icon i { font-size: 72px; line-height: 1; color: #3bc1f4; }
     .clinic-card h4 { margin: 18px 0 8px; font-size: 32px; font-weight: 400; color: #000; }
     .clinic-card p { margin: 0; color: #333; line-height: 1.5; }
     .clinic-offer { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; max-width: 1180px; margin: 0 auto; padding: 64px 28px; }
-    .clinic-offer img { width: auto; height: auto; max-width: 100%; display: block; margin: 0 auto; }
+    .clinic-offer img { width: auto; height: auto; max-width: 100%; display: block; margin: 0 auto; object-fit: cover; }
     .clinic-offer h3 { margin: 0 0 16px; font-size: 32px; line-height: 1.25; }
     .clinic-offer h3 span { color: #4bc4f3; }
     .clinic-offer li { color: #4bc4f3; margin: 6px 0; }
     .clinic-mission { min-height: 450px; display: flex; align-items: center; text-align: left; color: #fff; background: #12343c center / cover no-repeat; padding: 72px 8vw; }
     .clinic-mission h3 { color: #fff; font-size: 44px; font-weight: 300; font-style: italic; max-width: 760px; margin: 0 0 18px; line-height: 1.25; }
-    .clinic-mission img { display: block; height: 64px; width: auto; margin: 0 0 18px; }
+    .clinic-mission img { display: block; width: 142px; height: 53px; object-fit: contain; margin: 0 0 18px; }
     .clinic-care-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
     .clinic-care { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .clinic-care article { border-left: 3px solid #3bc1f4; padding-left: 14px; }
@@ -56,10 +58,10 @@
     .clinic-docs p { margin: 4px 0 8px; color: #333; }
     .clinic-social { display: flex; gap: 12px; justify-content: center; }
     .clinic-social a { color: #012d5e; }
-    .clinic-form { color: #fff; background: #123 center / cover no-repeat; position: relative; padding: 120px 20px; }
-    .clinic-form::before { content: ""; position: absolute; inset: 0; background: rgba(1, 20, 40, 0.45); }
-    .clinic-form-copy { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
-    .clinic-form h2 { margin: 0 0 22px; color: #fff; }
+    .clinic-form { color: #000; background: #123 center / cover no-repeat; position: relative; padding: 150px 20px; }
+    .clinic-form::before { content: none; }
+    .clinic-form-copy { position: relative; z-index: 1; max-width: 1139px; margin: 0 auto; background: #fff; padding: 48px 40px 64px; box-sizing: border-box; }
+    .clinic-form h2 { margin: 0 0 22px; color: #000; font-size: 52px; font-weight: 400; text-align: center; line-height: 1.15; }
     .clinic-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .clinic-fields label { display: none; }
     .clinic-fields .wide { grid-column: 1 / -1; }
@@ -68,10 +70,11 @@
     .clinic-posts img { width: 100%; height: 260px; object-fit: cover; display: block; }
     .clinic-posts h3 { margin: 8px 0; font-size: 32px; font-weight: 400; line-height: 1.2; }
     .clinic-posts h3 a { color: #3bc1f4; }
+    .clinic-posts article p { margin: 0; font-size: 18px; color: #000; text-align: center; }
     .clinic-posts small { color: #666; }
     .clinic-acc { max-width: 900px; margin: 18px auto 0; border: 1px solid #3bc1f4; border-radius: 5px; background: #fff; }
     .clinic-acc + .clinic-acc { margin-top: 12px; }
-    .clinic-acc summary { cursor: pointer; color: #3bc1f4; font-size: 28px; padding: 16px 20px; list-style: none; }
+    .clinic-acc summary { cursor: pointer; color: rgb(54, 204, 247); font-size: 32px; padding: 16px 20px; list-style: none; }
     .clinic-acc summary::-webkit-details-marker { display: none; }
     .clinic-acc p { margin: 0; padding: 0 20px 18px; }
     .clinic-quotes { max-width: 900px; margin: 0 auto; }
@@ -83,15 +86,27 @@
     .clinic-footer ul { list-style: none; margin: 14px 0 0; padding: 0; }
     .clinic-footer li { margin: 6px 0; }
     .clinic-copy { margin: 18px auto 0; max-width: 1120px; color: #fff; font-size: 13px; }
+    @media (min-width: 1025px) {
+        .clinic-hero-copy { padding-left: 246px; }
+        .clinic-offer > img { width: 541px; height: 811px; max-width: none; object-fit: cover; }
+        .clinic-care-wrap > img { width: 478px; height: 751px; max-width: none; object-fit: cover; }
+        .clinic-docs img { width: 223px; height: 223px; object-fit: cover; margin: 0 auto; }
+        .clinic-posts img { width: 358px; height: 350px; object-fit: cover; }
+    }
     @media (max-width: 1024px) {
         .clinic-burger { display: inline-flex; }
-        .clinic-bar { box-sizing: border-box; min-height: 70px; padding: 16px 20px; }
+        .clinic-bar { box-sizing: border-box; min-height: 70px; padding: 16px 8px; }
         .clinic-bar > nav { display: none; }
-        .clinic-header.is-open .clinic-bar > nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: #012d5e; padding: 8px 12px 16px; z-index: 6; }
-        .clinic-header.is-open .clinic-nav { display: flex; flex-direction: column; align-items: flex-start; }
+        .clinic-header.is-open .clinic-bar > nav { display: flex; position: fixed; left: 38px; top: 100px; width: 300px; height: 210px; background: #012d5e; padding: 12px; z-index: 6; box-sizing: border-box; }
+        .clinic-header.is-open .clinic-nav { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
+        .clinic-header.is-open .clinic-nav a { color: #fff; font-size: 16px; text-align: center; }
         .clinic-hero h1 { font-size: 32px; }
-        .clinic-features h2 { font-size: 36px; }
-        .clinic-card h4, .clinic-posts h3, .clinic-mission h3 { font-size: 28px; }
+        .clinic-features h2 { font-size: 25px; }
+        .clinic-card h4 { font-size: 22px; }
+        .clinic-posts h3 { font-size: 22px; }
+        .clinic-mission h3 { font-size: 23px; }
+        .clinic-form h2 { font-size: 25px; }
+        .clinic-acc summary { font-size: 22px; }
         .clinic-offer, .clinic-care-wrap, .clinic-grid, .clinic-care, .clinic-docs, .clinic-posts, .clinic-fields, .clinic-footer-bar { display: block; }
         .clinic-docs article, .clinic-posts article, .clinic-card { margin-top: 18px; }
     }
@@ -123,7 +138,7 @@
             <h1>We are providing best and<br>affordable <span>heath care</span>.</h1>
             <p>Describe your company and services with few words and explain why you are the best choice.</p>
             <a class="clinic-btn" href="#features">Learn More</a>
-            <p class="clinic-loc"><i aria-hidden="true">&#9679;</i> London, Main Steed 1</p>
+            <p class="clinic-loc"><i class="mw-micon-Location-2" aria-hidden="true"></i> London, Main Steed 1</p>
         </div>
     </section>
 
@@ -132,32 +147,32 @@
         <p class="clinic-lead">I can change any and everything in my life by simply changing myself. This puts me in the driving seat of my life and makes</p>
         <div class="clinic-grid">
             <article class="clinic-card">
-                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="16" r="8"/><path d="M16 54c2-14 10-20 16-20s14 6 16 20H16z"/></svg></div>
+                <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Doctor"></i></div>
                 <h4>Qualified Doctors</h4>
                 <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 28h48v28H8z"/><path d="M20 28V16h24v12M28 40h8M32 36v8"/></svg></div>
+                <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Hospital-2"></i></div>
                 <h4>Emergency Cases</h4>
                 <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="24" cy="16" r="6"/><circle cx="42" cy="18" r="5"/><path d="M10 52c1-12 8-16 14-16s12 4 14 12c2-8 8-12 14-12 6 0 12 4 14 16H10z"/></svg></div>
+                <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Professor"></i></div>
                 <h4>Professional Staff</h4>
                 <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 36h36v10H6zM42 30h12l4 8H42zM16 46a5 5 0 1 0 .1 0zM46 46a5 5 0 1 0 .1 0z"/></svg></div>
+                <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Ambulance"></i></div>
                 <h4>Own Аmbulance</h4>
                 <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="8"/><path d="M20 50c2-12 8-16 12-16s10 4 12 16H20z"/></svg></div>
+                <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Baby-Clothes"></i></div>
                 <h4>Children's Ward</h4>
                 <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6c8 10 18 16 18 28a18 18 0 1 1-36 0C14 22 24 16 32 6z"/></svg></div>
+                <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Blood"></i></div>
                 <h4>Intensive Care Unit</h4>
                 <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
