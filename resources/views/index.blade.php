@@ -2,6 +2,9 @@
 
 @section('head')
 <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mw-icons-mind/line/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&display=swap" rel="stylesheet">
 <style>
     body.Hospital .navigation-holder,
     body.Hospital #footer-layout,
@@ -10,19 +13,20 @@
     .clinic h1, .clinic h2, .clinic h3, .clinic p, .clinic a, .clinic li, .clinic label, .clinic button { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
     .clinic a { text-decoration: none; }
     .clinic-header { background: #012d5e; position: relative; z-index: 5; }
-    .clinic-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; min-height: 62px; box-sizing: border-box; position: relative; }
-    .clinic-wordmark { color: #fff; font-weight: 600; font-size: 28px; line-height: 41px; white-space: nowrap; }
+    .clinic-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 36px; height: 62px; min-height: 62px; box-sizing: border-box; position: relative; }
+    .clinic a.clinic-wordmark { color: #fff; font-family: "Jost", sans-serif; font-weight: 400; font-size: 28px; line-height: 27px; padding: 0; white-space: nowrap; }
     .clinic-nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; align-items: center; }
     .clinic-nav a { color: #fff; font-size: 16px; padding: 8px 12px; }
     .clinic-burger { display: none; width: 25px; height: 25px; padding: 0; border: 0; background: transparent; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; }
     .clinic-burger span { display: block; width: 25px; height: 2px; background: #fff; }
     .clinic-btn { display: inline-block; background: #3bc1f4; color: #fff; border: 0; padding: 16px 28px; font-weight: 400; font-size: 16px; }
     .clinic-btn:hover { background: #1aa8e0; color: #fff; }
-    .clinic-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: left; color: #fff; background: #012d5e center / cover no-repeat; position: relative; }
+    .clinic-hero { min-height: 100vh; display: flex; align-items: flex-start; justify-content: flex-start; text-align: left; color: #fff; background: #012d5e center / cover no-repeat; position: relative; font-family: "Jost", sans-serif; font-weight: 400; }
     .clinic-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.51); }
-    .clinic-hero-copy { position: relative; z-index: 1; width: 100%; max-width: none; min-width: 0; box-sizing: border-box; margin: 0; padding: 80px 20px 70px; text-align: left; }
-    .clinic-hero h1 { color: #fff; font-size: 64px; line-height: 1.5; margin: 0 0 22px; font-weight: 600; text-align: left; }
-    .clinic-hero h1 span { color: #3bc1f4; }
+    .clinic-hero-copy { position: relative; z-index: 1; width: 100%; max-width: none; min-width: 0; box-sizing: border-box; margin: 0; padding: 193px 20px 70px; text-align: left; }
+    .clinic-hero h1, .clinic-hero p, .clinic-hero a { font-family: "Jost", sans-serif; font-weight: 400; }
+    .clinic-hero h1 { color: #fff; font-size: 64px; line-height: 1.5; margin: 0 0 22px; font-weight: 400; text-align: left; }
+    .clinic-hero h1 span { color: #3bc1f4; font-weight: 600; }
     .clinic-hero .clinic-btn { display: inline-flex; align-items: center; justify-content: center; width: 181px; height: 58px; padding: 0; box-sizing: border-box; }
     .clinic-hero p { color: #fff; margin: 0 0 22px; font-size: 18px; }
     .clinic-loc { margin: 48px 0 0; color: #fff; font-size: 18px; display: flex; align-items: center; gap: 8px; }
@@ -63,9 +67,11 @@
     .clinic-form-copy { position: relative; z-index: 1; max-width: 1139px; margin: 0 auto; background: #fff; padding: 48px 40px 64px; box-sizing: border-box; }
     .clinic-form h2 { margin: 0 0 22px; color: #000; font-size: 52px; font-weight: 400; text-align: center; line-height: 1.15; }
     .clinic-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .clinic-fields label { display: none; }
+    .clinic-fields label { display: block; margin: 12px 0 6px; font-size: 16px; font-weight: 400; color: #000; text-align: left; }
     .clinic-fields .wide { grid-column: 1 / -1; }
-    .clinic-fields input, .clinic-fields textarea { width: 100%; border: 0; padding: 12px; font: inherit; box-sizing: border-box; }
+    .clinic-fields input, .clinic-fields textarea { width: 100%; border: 1px solid #000; background: #fff; color: #000; padding: 16px 12px; min-height: 56px; font-family: inherit; font-size: 16px; font-weight: 400; box-sizing: border-box; }
+    .clinic-up { position: fixed; right: 30px; bottom: 70px; width: 40px; height: 40px; border: 0; padding: 0; background: rgb(59, 193, 244); color: #fff; opacity: 0.4; z-index: 99; display: none; align-items: center; justify-content: center; cursor: pointer; }
+    .clinic-up svg { width: 18px; height: 18px; display: block; }
     .clinic-posts { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .clinic-posts img { width: 100%; height: 260px; object-fit: cover; display: block; }
     .clinic-posts h3 { margin: 8px 0; font-size: 32px; font-weight: 400; line-height: 1.2; }
@@ -95,7 +101,10 @@
     }
     @media (max-width: 1024px) {
         .clinic-burger { display: inline-flex; }
-        .clinic-bar { box-sizing: border-box; min-height: 70px; padding: 16px 8px; }
+        .clinic-header.is-open .clinic-burger span { display: none; }
+        .clinic-header.is-open .clinic-burger:before { content: "\00d7"; color: #fff; font-size: 34px; line-height: 22px; font-weight: 300; }
+        .clinic-bar { box-sizing: border-box; height: 70px; min-height: 70px; padding: 0 16px; }
+        .clinic-hero-copy { padding-top: 162px; }
         .clinic-bar > nav { display: none; }
         .clinic-header.is-open .clinic-bar > nav { display: flex; position: fixed; left: 38px; top: 100px; width: 300px; height: 210px; background: #012d5e; padding: 12px; z-index: 6; box-sizing: border-box; }
         .clinic-header.is-open .clinic-nav { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
@@ -105,7 +114,8 @@
         .clinic-card h4 { font-size: 22px; }
         .clinic-posts h3 { font-size: 22px; }
         .clinic-mission h3 { font-size: 23px; }
-        .clinic-form h2 { font-size: 25px; }
+        .clinic-form h2 { width: 300px; height: 77px; margin-left: auto; margin-right: auto; font-size: 24.71px; line-height: 37.065px; font-weight: 400; }
+        .clinic-form h2 span { display: block; }
         .clinic-acc summary { font-size: 22px; }
         .clinic-offer, .clinic-care-wrap, .clinic-grid, .clinic-care, .clinic-docs, .clinic-posts, .clinic-fields, .clinic-footer-bar { display: block; }
         .clinic-docs article, .clinic-posts article, .clinic-card { margin-top: 18px; }
@@ -253,26 +263,43 @@
 
     <section class="clinic-form" id="reserve" style="background-image: url('{{ template_asset('img/clinic/2.jpg') }}?v=2');">
         <div class="clinic-form-copy">
-            <h2>Request a Reservation</h2>
+            <h2><span>Request a</span> <span>Reservation</span></h2>
             <form class="clinic-fields" action="#reserve" method="get">
-                <label class="wide" for="clinic-name">Full Name</label>
-                <input class="wide" id="clinic-name" name="name" type="text" placeholder="Full Name">
-                <label class="wide" for="clinic-email">Email</label>
-                <input class="wide" id="clinic-email" name="email" type="email" placeholder="Email">
-                <label class="wide" for="clinic-phone">Phone Number</label>
-                <input class="wide" id="clinic-phone" name="phone" type="text" placeholder="Phone Number">
-                <label for="clinic-nights">How many nights?</label>
-                <input id="clinic-nights" name="nights" type="text" placeholder="How many nights?">
-                <label for="clinic-guests">How many guests?</label>
-                <input id="clinic-guests" name="guests" type="text" placeholder="How many guests?">
-                <label for="clinic-from">From</label>
-                <input id="clinic-from" name="from" type="text" placeholder="From">
-                <label for="clinic-to">To</label>
-                <input id="clinic-to" name="to" type="text" placeholder="To">
-                <label class="wide" for="clinic-message">Message</label>
-                <textarea class="wide" id="clinic-message" name="message" rows="4" placeholder="Message"></textarea>
+                <div class="wide">
+                    <label for="clinic-name">Full Name</label>
+                    <input id="clinic-name" name="name" type="text" placeholder="Full Name">
+                </div>
+                <div class="wide">
+                    <label for="clinic-email">Email</label>
+                    <input id="clinic-email" name="email" type="email" placeholder="Email">
+                </div>
+                <div class="wide">
+                    <label for="clinic-phone">Phone Number</label>
+                    <input id="clinic-phone" name="phone" type="text" placeholder="Phone Number">
+                </div>
+                <div>
+                    <label for="clinic-nights">How many nights?</label>
+                    <input id="clinic-nights" name="nights" type="text" placeholder="How many nights?">
+                </div>
+                <div>
+                    <label for="clinic-guests">How many guests?</label>
+                    <input id="clinic-guests" name="guests" type="text" placeholder="How many guests?">
+                </div>
+                <div>
+                    <label for="clinic-from">From</label>
+                    <input id="clinic-from" name="from" type="text" placeholder="From">
+                </div>
+                <div>
+                    <label for="clinic-to">To</label>
+                    <input id="clinic-to" name="to" type="text" placeholder="To">
+                </div>
+                <div class="wide">
+                    <label for="clinic-message">Message</label>
+                    <textarea id="clinic-message" name="message" rows="4" placeholder="Message"></textarea>
+                </div>
                 <button class="clinic-btn wide" type="submit">Send</button>
             </form>
+            <button class="clinic-up" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 14l8-8 8 8h-5v6H9v-6z"/></svg></button>
         </div>
     </section>
 
@@ -356,6 +383,15 @@
         var header = document.querySelector('.clinic-header');
         var open = header.classList.toggle('is-open');
         this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var clinicUp = document.querySelector('.clinic-up');
+    function clinicSyncUp() {
+        clinicUp.style.display = window.scrollY > 200 ? 'flex' : 'none';
+    }
+    window.addEventListener('scroll', clinicSyncUp, { passive: true });
+    clinicSyncUp();
+    clinicUp.addEventListener('click', function () {
+        window.scrollTo(0, 0);
     });
 </script>
 @endsection
