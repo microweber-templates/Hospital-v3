@@ -8,51 +8,92 @@
     .clinic { color: #243044; background: #fff; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
     .clinic h1, .clinic h2, .clinic h3, .clinic p, .clinic a, .clinic li, .clinic label, .clinic button { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
     .clinic a { text-decoration: none; }
-    .clinic-header { background: #fff; border-bottom: 1px solid #e8eef2; position: sticky; top: 0; z-index: 5; }
-    .clinic-bar { max-width: 1120px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .clinic-wordmark { color: #147a86; font-weight: 800; font-size: 22px; }
-    .clinic-nav { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
-    .clinic-nav a { color: #243044; font-size: 15px; }
-    .clinic-btn { display: inline-block; background: #147a86; color: #fff; border: 0; padding: 12px 18px; font-weight: 700; }
-    .clinic-btn:hover { background: #0f616b; color: #fff; }
-    .clinic-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; max-width: 1120px; margin: 0 auto; padding: 56px 20px; }
-    .clinic-hero h1 { font-size: 42px; line-height: 1.15; margin: 0 0 14px; color: #16324a; }
-    .clinic-hero p { color: #5c6b7a; margin: 0 0 18px; }
-    .clinic-hero img { width: 100%; height: 360px; object-fit: cover; }
-    .clinic-features { background: #f4f8f9; padding: 48px 20px; }
-    .clinic-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .clinic-card { background: #fff; padding: 18px; }
-    .clinic-card img { width: 100%; height: 160px; object-fit: cover; display: block; margin-bottom: 12px; }
-    .clinic-card h3 { margin: 0 0 8px; font-size: 18px; }
-    .clinic-card p { margin: 0; color: #5c6b7a; line-height: 1.5; font-size: 14px; }
-    .clinic-mission { text-align: center; padding: 72px 20px; background: #12343c; color: #fff; }
-    .clinic-mission h2 { color: #fff; font-size: 32px; max-width: 680px; margin: 0 auto 12px; }
-    .clinic-care { max-width: 1120px; margin: 0 auto; padding: 48px 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .clinic-care h3 { margin: 0 0 8px; font-size: 18px; }
-    .clinic-care p { margin: 0; color: #5c6b7a; font-size: 14px; line-height: 1.5; }
-    .clinic-team, .clinic-blog, .clinic-reviews { padding: 20px 20px 48px; }
-    .clinic-team h2, .clinic-blog h2, .clinic-reviews h2, .clinic-form h2 { text-align: center; margin: 0 0 22px; }
-    .clinic-docs { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .clinic-docs img { width: 100%; height: 220px; object-fit: cover; }
-    .clinic-docs h3 { margin: 10px 0 0; font-size: 16px; }
-    .clinic-docs p { margin: 0; color: #147a86; font-size: 14px; }
-    .clinic-form { background: #f4f8f9; padding: 56px 20px; }
-    .clinic-fields { max-width: 640px; margin: 0 auto; display: grid; gap: 10px; }
-    .clinic-fields input, .clinic-fields textarea { width: 100%; border: 1px solid #cfd8de; padding: 10px; font: inherit; }
-    .clinic-posts { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .clinic-posts article { border: 1px solid #e6eef2; padding: 16px; }
-    .clinic-posts h3 { margin: 0 0 8px; font-size: 18px; }
-    .clinic-quotes { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .clinic-quotes article { background: #f7fbfb; padding: 18px; }
-    .clinic-footer { background: #12343c; color: #e7f2f3; padding: 36px 20px; }
-    .clinic-footer-bar { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; }
+    .clinic-header { background: #012d5e; position: relative; z-index: 5; }
+    .clinic-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; min-height: 62px; box-sizing: border-box; position: relative; }
+    .clinic-wordmark { color: #fff; font-weight: 800; font-size: 28px; line-height: 1; white-space: nowrap; }
+    .clinic-nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .clinic-nav a { color: #fff; font-size: 16px; padding: 8px 12px; }
+    .clinic-burger { display: none; width: 25px; height: 25px; padding: 0; border: 0; background: transparent; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; }
+    .clinic-burger span { display: block; width: 25px; height: 2px; background: #fff; }
+    .clinic-btn { display: inline-block; background: #3bc1f4; color: #fff; border: 0; padding: 16px 28px; font-weight: 400; font-size: 16px; }
+    .clinic-btn:hover { background: #1aa8e0; color: #fff; }
+    .clinic-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: #012d5e center / cover no-repeat; position: relative; }
+    .clinic-hero::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.51); }
+    .clinic-hero-copy { position: relative; z-index: 1; width: 100%; max-width: 920px; min-width: 0; box-sizing: border-box; padding: 80px 20px 70px; }
+    .clinic-hero h1 { color: #fff; font-size: 64px; line-height: 1.15; margin: 0 0 22px; font-weight: 700; }
+    .clinic-hero h1 span { color: #3bc1f4; }
+    .clinic-hero p { color: #fff; margin: 0 0 22px; font-size: 18px; }
+    .clinic-loc { margin: 48px 0 0; color: #fff; }
+    .clinic-loc i { color: #00940d; font-style: normal; margin-right: 6px; }
+    .clinic-features { background: #fff; padding: 72px 20px 40px; text-align: center; }
+    .clinic-features h2 { font-size: 52px; color: #000; margin: 0 0 12px; font-weight: 700; }
+    .clinic-features .clinic-lead { max-width: 760px; margin: 0 auto 36px; color: #222; }
+    .clinic-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
+    .clinic-icon { color: #3bc1f4; height: 72px; display: flex; align-items: center; justify-content: center; }
+    .clinic-icon svg { width: 72px; height: 72px; fill: currentColor; }
+    .clinic-card h4 { margin: 18px 0 8px; font-size: 32px; font-weight: 400; color: #000; }
+    .clinic-card p { margin: 0; color: #333; line-height: 1.5; }
+    .clinic-offer { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; max-width: 1180px; margin: 0 auto; padding: 64px 28px; }
+    .clinic-offer img { width: auto; height: auto; max-width: 100%; display: block; margin: 0 auto; }
+    .clinic-offer h3 { margin: 0 0 16px; font-size: 32px; line-height: 1.25; }
+    .clinic-offer h3 span { color: #4bc4f3; }
+    .clinic-offer li { color: #4bc4f3; margin: 6px 0; }
+    .clinic-mission { min-height: 450px; display: flex; align-items: center; text-align: left; color: #fff; background: #12343c center / cover no-repeat; padding: 72px 8vw; }
+    .clinic-mission h3 { color: #fff; font-size: 44px; font-weight: 300; font-style: italic; max-width: 760px; margin: 0 0 18px; line-height: 1.25; }
+    .clinic-mission img { display: block; height: 64px; width: auto; margin: 0 0 18px; }
+    .clinic-care-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .clinic-care { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .clinic-care article { border-left: 3px solid #3bc1f4; padding-left: 14px; }
+    .clinic-care h3 { margin: 0 0 8px; font-size: 20px; }
+    .clinic-care p { margin: 0; color: #333; font-size: 16px; line-height: 1.5; }
+    .clinic-care-wrap > img { width: auto; height: auto; max-width: 100%; display: block; margin-left: auto; }
+    .clinic-team, .clinic-blog, .clinic-reviews { padding: 56px 20px; }
+    .clinic-team h2, .clinic-reviews h2 { text-align: center; margin: 0 auto 12px; font-size: 36px; max-width: 760px; }
+    .clinic-team > p { text-align: center; max-width: 760px; margin: 0 auto 28px; }
+    .clinic-docs { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: center; }
+    .clinic-docs img { width: 100%; height: auto; display: block; }
+    .clinic-docs h3 { margin: 12px 0 0; font-size: 18px; color: #000; }
+    .clinic-docs p { margin: 4px 0 8px; color: #333; }
+    .clinic-social { display: flex; gap: 12px; justify-content: center; }
+    .clinic-social a { color: #012d5e; }
+    .clinic-form { color: #fff; background: #123 center / cover no-repeat; position: relative; padding: 120px 20px; }
+    .clinic-form::before { content: ""; position: absolute; inset: 0; background: rgba(1, 20, 40, 0.45); }
+    .clinic-form-copy { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .clinic-form h2 { margin: 0 0 22px; color: #fff; }
+    .clinic-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .clinic-fields label { display: none; }
+    .clinic-fields .wide { grid-column: 1 / -1; }
+    .clinic-fields input, .clinic-fields textarea { width: 100%; border: 0; padding: 12px; font: inherit; box-sizing: border-box; }
+    .clinic-posts { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .clinic-posts img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .clinic-posts h3 { margin: 8px 0; font-size: 32px; font-weight: 400; line-height: 1.2; }
+    .clinic-posts h3 a { color: #3bc1f4; }
+    .clinic-posts small { color: #666; }
+    .clinic-acc { max-width: 900px; margin: 18px auto 0; border: 1px solid #3bc1f4; border-radius: 5px; background: #fff; }
+    .clinic-acc + .clinic-acc { margin-top: 12px; }
+    .clinic-acc summary { cursor: pointer; color: #3bc1f4; font-size: 28px; padding: 16px 20px; list-style: none; }
+    .clinic-acc summary::-webkit-details-marker { display: none; }
+    .clinic-acc p { margin: 0; padding: 0 20px 18px; }
+    .clinic-quotes { max-width: 900px; margin: 0 auto; }
+    .clinic-quotes article { padding: 18px 8px 28px; text-align: center; }
+    .clinic-quotes h3 { margin: 16px 0 0; text-align: right; }
+    .clinic-footer { background: #012d5e; color: #fff; padding: 48px 20px 20px; }
+    .clinic-footer-bar { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
     .clinic-footer a { color: #fff; }
-    .clinic-footer ul { display: flex; gap: 14px; list-style: none; margin: 10px 0 0; padding: 0; }
-    .clinic-copy { margin: 0; text-align: center; background: #f4f8f9; color: #6b7c88; padding: 12px; font-size: 13px; }
-    @media (max-width: 800px) {
-        .clinic-bar, .clinic-hero, .clinic-grid, .clinic-care, .clinic-docs, .clinic-posts, .clinic-quotes, .clinic-footer-bar { display: block; }
+    .clinic-footer ul { list-style: none; margin: 14px 0 0; padding: 0; }
+    .clinic-footer li { margin: 6px 0; }
+    .clinic-copy { margin: 18px auto 0; max-width: 1120px; color: #fff; font-size: 13px; }
+    @media (max-width: 1024px) {
+        .clinic-burger { display: inline-flex; }
+        .clinic-bar { box-sizing: border-box; min-height: 70px; padding: 16px 20px; }
+        .clinic-bar > nav { display: none; }
+        .clinic-header.is-open .clinic-bar > nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: #012d5e; padding: 8px 12px 16px; z-index: 6; }
+        .clinic-header.is-open .clinic-nav { display: flex; flex-direction: column; align-items: flex-start; }
         .clinic-hero h1 { font-size: 32px; }
-        .clinic-card, .clinic-docs img, .clinic-posts article { margin-top: 12px; }
+        .clinic-features h2 { font-size: 36px; }
+        .clinic-card h4, .clinic-posts h3, .clinic-mission h3 { font-size: 28px; }
+        .clinic-offer, .clinic-care-wrap, .clinic-grid, .clinic-care, .clinic-docs, .clinic-posts, .clinic-fields, .clinic-footer-bar { display: block; }
+        .clinic-docs article, .clinic-posts article, .clinic-card { margin-top: 18px; }
     }
 </style>
 @endsection
@@ -62,6 +103,9 @@
     <header class="clinic-header">
         <div class="clinic-bar">
             <a class="clinic-wordmark" href="#top">Hospital</a>
+            <button class="clinic-burger" type="button" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
             <nav aria-label="Primary">
                 <ul class="clinic-nav">
                     <li><a href="#about">About</a></li>
@@ -71,140 +115,181 @@
                     <li><a href="#reviews">Reviews</a></li>
                 </ul>
             </nav>
-            <a class="clinic-btn" href="#reserve">Request a Reservation</a>
         </div>
     </header>
 
-    <section class="clinic-hero" id="about">
-        <div>
-            <h1>We are providing best and affordable heath care</h1>
-            <p>London, Main Steed 1</p>
+    <section class="clinic-hero" id="about" style="background-image: url('{{ template_asset('img/clinic/solen-feyissa-jgmbzypofpc-unsplash.jpg') }}?v=2');">
+        <div class="clinic-hero-copy">
+            <h1>We are providing best and<br>affordable <span>heath care</span>.</h1>
+            <p>Describe your company and services with few words and explain why you are the best choice.</p>
             <a class="clinic-btn" href="#features">Learn More</a>
+            <p class="clinic-loc"><i aria-hidden="true">&#9679;</i> London, Main Steed 1</p>
         </div>
-        <img src="{{ template_asset('img/clinic/hero-clinic.jpg') }}" alt="Clinicians in a bright hospital corridor">
     </section>
 
     <section class="clinic-features" id="features">
+        <h2>Professional Medicine</h2>
+        <p class="clinic-lead">I can change any and everything in my life by simply changing myself. This puts me in the driving seat of my life and makes</p>
         <div class="clinic-grid">
             <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/doctors-hall.jpg') }}" alt="Medical staff in the clinic">
-                <h3>Professional Medicine</h3>
-                <p>I can change any and everything in my life by simply changing myself. This puts me in the driving seat of my life and makes the care plan clear.</p>
+                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="16" r="8"/><path d="M16 54c2-14 10-20 16-20s14 6 16 20H16z"/></svg></div>
+                <h4>Qualified Doctors</h4>
+                <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/doc-portrait.jpg') }}" alt="Portrait of a clinic doctor">
-                <h3>Qualified Doctors</h3>
-                <p>Replenish him third creature and meat blessed void a fruit gathered you're behold had seed.</p>
+                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 28h48v28H8z"/><path d="M20 28V16h24v12M28 40h8M32 36v8"/></svg></div>
+                <h4>Emergency Cases</h4>
+                <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/emergency.jpg') }}" alt="Emergency bay in the hospital">
-                <h3>Emergency Cases</h3>
-                <p>Replenish him third creature and meat blessed void a fruit gathered you're behold had seed.</p>
+                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="24" cy="16" r="6"/><circle cx="42" cy="18" r="5"/><path d="M10 52c1-12 8-16 14-16s12 4 14 12c2-8 8-12 14-12 6 0 12 4 14 16H10z"/></svg></div>
+                <h4>Professional Staff</h4>
+                <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/doctors-hall.jpg') }}" alt="Professional clinic staff">
-                <h3>Professional Staff</h3>
-                <p>Replenish him third creature and meat blessed void a fruit gathered you're behold had seed.</p>
+                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 36h36v10H6zM42 30h12l4 8H42zM16 46a5 5 0 1 0 .1 0zM46 46a5 5 0 1 0 .1 0z"/></svg></div>
+                <h4>Own Аmbulance</h4>
+                <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/ambulance.jpg') }}" alt="Clinic van at the hospital entrance">
-                <h3>Own Ambulance</h3>
-                <p>Replenish him third creature and meat blessed void a fruit gathered you're behold had seed.</p>
+                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="8"/><path d="M20 50c2-12 8-16 12-16s10 4 12 16H20z"/></svg></div>
+                <h4>Children's Ward</h4>
+                <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
             <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/children-ward.jpg') }}" alt="Quiet children's ward">
-                <h3>Children's Ward</h3>
-                <p>Replenish him third creature and meat blessed void a fruit gathered you're behold had seed.</p>
-            </article>
-            <article class="clinic-card">
-                <img src="{{ template_asset('img/clinic/icu-room.jpg') }}" alt="Intensive care room">
-                <h3>Intensive Care Unit</h3>
-                <p>Replenish him third creature and meat blessed void a fruit gathered you're behold had seed.</p>
+                <div class="clinic-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6c8 10 18 16 18 28a18 18 0 1 1-36 0C14 22 24 16 32 6z"/></svg></div>
+                <h4>Intensive Care Unit</h4>
+                <p>Replenish him third creature and meat blessed void a fruit gathered you’re behold had seed.</p>
             </article>
         </div>
     </section>
 
-    <section class="clinic-mission">
-        <h2>Our Mission Is to Support the Good Health and Live!</h2>
-        <a class="clinic-btn" href="#reserve">Learn more</a>
+    <section class="clinic-offer">
+        <img src="{{ template_asset('img/clinic/inner-image-11.jpg') }}?v=2" alt="Clinic consultation">
+        <div>
+            <h3>We offer <span>quantity<br>medicite and health</span><br>consultations</h3>
+            <p>Incorporate visuals like images, videos, and graphics that complement your story. Visuals can enhance understanding and emotional impact. Platform Relevance: Adapt your story to the platform you're using. What works on a blog might not work on Instagram or Twitter. Tailor your content accordingly. Value Proposition: Clearly communicate the value your idea, business, or project brings to your audience.</p>
+            <ul>
+                <li>Emergency cases</li>
+                <li>Children's Ward</li>
+                <li>24/7 Doctors on Duty</li>
+                <li>Professional Health Care</li>
+                <li>Speacial Equipment</li>
+            </ul>
+        </div>
     </section>
 
-    <section class="clinic-care">
-        <article>
-            <h3>Physical therapy</h3>
-            <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
-        </article>
-        <article>
-            <h3>Pediatric Services</h3>
-            <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
-        </article>
-        <article>
-            <h3>Healthcare Center</h3>
-            <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
-        </article>
-        <article>
-            <h3>Diagnostic Center</h3>
-            <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
-        </article>
+    <section class="clinic-mission" style="background-image: url('{{ template_asset('img/clinic/hero-about.jpg') }}?v=2');">
+        <div>
+            <h3>"Our Mission Is to Support the<br>Good Health and Live!"</h3>
+            <img src="{{ template_asset('img/clinic/signature-03.png') }}?v=2" alt="">
+            <a class="clinic-btn" href="#reserve">Learn more</a>
+        </div>
+    </section>
+
+    <section class="clinic-care-wrap">
+        <div class="clinic-care">
+            <article>
+                <h3>Physical therapy</h3>
+                <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
+            </article>
+            <article>
+                <h3>Pediatric Services</h3>
+                <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
+            </article>
+            <article>
+                <h3>Healthcare Center</h3>
+                <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
+            </article>
+            <article>
+                <h3>Diagnostic Center</h3>
+                <p>With us you will receive the best treatment, diagnosis and attention. We care for our patients as our loved ones.</p>
+            </article>
+        </div>
+        <img src="{{ template_asset('img/clinic/doctors.jpg') }}?v=2" alt="Doctors together">
     </section>
 
     <section class="clinic-team" id="doctors">
         <h2>Our Best Team</h2>
+        <p>I’m not really sure how old I was when I got the gift for Christmas, but I remember thinking it was a pretty impressive piece of electronic hardware.</p>
         <div class="clinic-docs">
             <article>
-                <img src="{{ template_asset('img/clinic/doc-portrait.jpg') }}" alt="Clinic physician">
+                <img src="{{ template_asset('img/clinic/doctor1.jpg') }}?v=2" alt="Dr. Juan Anato">
                 <h3>Dr. Juan Anato</h3>
                 <p>Cardiologists</p>
             </article>
             <article>
-                <img src="{{ template_asset('img/clinic/doc-portrait-2.jpg') }}" alt="Clinic specialist">
+                <img src="{{ template_asset('img/clinic/doctor4.jpg') }}?v=2" alt="Dr. Bertha Farmer">
                 <h3>Dr. Bertha Farmer</h3>
                 <p>Dental Specialist</p>
             </article>
             <article>
-                <img src="{{ template_asset('img/clinic/doc-portrait-3.jpg') }}" alt="Clinic psychologist">
+                <img src="{{ template_asset('img/clinic/doctor3.jpg') }}?v=2" alt="Dr. Jonathon Deo">
                 <h3>Dr. Jonathon Deo</h3>
                 <p>Psychologist</p>
             </article>
             <article>
-                <img src="{{ template_asset('img/clinic/doc-portrait-4.jpg') }}" alt="Clinic gastroenterologist">
+                <img src="{{ template_asset('img/clinic/doctor2.jpg') }}?v=2" alt="Dr. Nell Robertson">
                 <h3>Dr. Nell Robertson</h3>
                 <p>Gastroenterologists</p>
             </article>
         </div>
     </section>
 
-    <section class="clinic-form" id="reserve">
-        <h2>Request a Reservation</h2>
-        <form class="clinic-fields" action="#reserve" method="get">
-            <label for="clinic-name">Full Name</label>
-            <input id="clinic-name" name="name" type="text">
-            <label for="clinic-email">Email</label>
-            <input id="clinic-email" name="email" type="email">
-            <label for="clinic-phone">Phone Number</label>
-            <input id="clinic-phone" name="phone" type="text">
-            <label for="clinic-message">Message</label>
-            <textarea id="clinic-message" name="message" rows="4"></textarea>
-            <button class="clinic-btn" type="submit">Send</button>
-        </form>
+    <section class="clinic-form" id="reserve" style="background-image: url('{{ template_asset('img/clinic/2.jpg') }}?v=2');">
+        <div class="clinic-form-copy">
+            <h2>Request a Reservation</h2>
+            <form class="clinic-fields" action="#reserve" method="get">
+                <label class="wide" for="clinic-name">Full Name</label>
+                <input class="wide" id="clinic-name" name="name" type="text" placeholder="Full Name">
+                <label class="wide" for="clinic-email">Email</label>
+                <input class="wide" id="clinic-email" name="email" type="email" placeholder="Email">
+                <label class="wide" for="clinic-phone">Phone Number</label>
+                <input class="wide" id="clinic-phone" name="phone" type="text" placeholder="Phone Number">
+                <label for="clinic-nights">How many nights?</label>
+                <input id="clinic-nights" name="nights" type="text" placeholder="How many nights?">
+                <label for="clinic-guests">How many guests?</label>
+                <input id="clinic-guests" name="guests" type="text" placeholder="How many guests?">
+                <label for="clinic-from">From</label>
+                <input id="clinic-from" name="from" type="text" placeholder="From">
+                <label for="clinic-to">To</label>
+                <input id="clinic-to" name="to" type="text" placeholder="To">
+                <label class="wide" for="clinic-message">Message</label>
+                <textarea class="wide" id="clinic-message" name="message" rows="4" placeholder="Message"></textarea>
+                <button class="clinic-btn wide" type="submit">Send</button>
+            </form>
+        </div>
     </section>
 
     <section class="clinic-blog" id="blog">
-        <h2>Our Latest Blog Posts</h2>
         <div class="clinic-posts">
             <article>
-                <h3>NFT In Healthcare: How Patients Could Monetise Their Health Data</h3>
-                <p>01/18/2022 10:53 am</p>
+                <img src="{{ template_asset('img/clinic/blog-nft.jpg') }}?v=2" alt="">
+                <small>01/18/2022 10:53 am</small>
+                <h3><a href="#blog">NFT In Healthcare: How Patients Could Monetise Their Health Data</a></h3>
+                <p>When it comes to non-fungible tokens (NFTs), or the emerging form of digital certificate that certifies an asset as being…</p>
             </article>
             <article>
-                <h3>Future of Pharma</h3>
-                <p>01/18/2022 10:49 am</p>
+                <img src="{{ template_asset('img/clinic/blog-pharma.jpg') }}?v=2" alt="">
+                <small>01/18/2022 10:49 am</small>
+                <h3><a href="#blog">Future of Pharma</a></h3>
+                <p>The global revenue of the pharmaceutical market is 1.2 trillion dollars. With such capital at stake and with the pace of…</p>
             </article>
             <article>
-                <h3>World Mental Health Day 2021: mental health in an unequal world</h3>
-                <p>01/18/2022 10:47 am</p>
+                <img src="{{ template_asset('img/clinic/blog-mental.jpg') }}?v=2" alt="">
+                <small>01/18/2022 10:47 am</small>
+                <h3><a href="#blog">World Mental Health Day 2021: mental health in an unequal world</a></h3>
+                <p>The World Federation for Mental Health’s World International Mental Day falls on October 10th and researchers are…</p>
             </article>
         </div>
+        <details class="clinic-acc" open>
+            <summary>Can we use the ambulance?</summary>
+            <p>Accordion content</p>
+        </details>
+        <details class="clinic-acc">
+            <summary>Do you offer treatment with Covid-19</summary>
+            <p>Accordion content</p>
+        </details>
     </section>
 
     <section class="clinic-reviews" id="reviews">
@@ -224,18 +309,38 @@
     <footer class="clinic-footer">
         <div class="clinic-footer-bar">
             <div>
-                <strong>Hospital</strong>
-                <p>London, Main Steed 1</p>
+                <p><strong>Website Builder and CMS</strong></p>
+                <p>Microweber is a website builder and content management system of new generation.</p>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                </ul>
             </div>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#doctors">Doctors</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-            </ul>
+            <div>
+                <p>Phone</p>
+                <p>123-456-7890</p>
+                <p>Email</p>
+                <p><a href="mailto:mail@yourcompany.com">mail@yourcompany.com</a></p>
+                <p>Social</p>
+            </div>
+            <div>
+                <p>California</p>
+                <p>21 Lebsack Harbor Apt. 276 Palo Alto, CA</p>
+                <p>New York</p>
+                <p>74 Howell Islands Suite 834 Rochester, NY</p>
+            </div>
         </div>
+        <p class="clinic-copy">© All Rights Reserved.</p>
     </footer>
-    <p class="clinic-copy">© All Rights Reserved. Hospital</p>
 </div>
+<script>
+    document.querySelector('.clinic-burger').addEventListener('click', function () {
+        var header = document.querySelector('.clinic-header');
+        var open = header.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+</script>
 @endsection
