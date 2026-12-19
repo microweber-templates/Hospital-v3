@@ -2,6 +2,7 @@
 
 @section('head')
 <link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mw-icons-mind/line/style.css">
+<link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&display=swap" rel="stylesheet">
@@ -60,9 +61,11 @@
     .clinic-docs img { width: 100%; height: auto; display: block; }
     .clinic-docs h3 { margin: 12px 0 0; font-size: 18px; color: #000; }
     .clinic-docs p { margin: 4px 0 8px; color: #333; }
+    .clinic-doc-social { display: flex; justify-content: center; gap: 16px; list-style: none; margin: 8px 0 0; padding: 0; }
+    .clinic-doc-social .mdi, .clinic-doc-social .mdi:before { color: rgb(59, 193, 244); font-size: 40px; line-height: 1; font-family: "Material Design Icons"; }
     .clinic-social { display: flex; gap: 12px; justify-content: center; }
     .clinic-social a { color: #012d5e; }
-    .clinic-form { color: #000; background: #123 center / cover no-repeat; position: relative; padding: 150px 20px; }
+    .clinic-form { color: #000; background: #fff; position: relative; padding: 150px 20px; }
     .clinic-form::before { content: none; }
     .clinic-form-copy { position: relative; z-index: 1; max-width: 1139px; margin: 0 auto; background: #fff; padding: 48px 40px 64px; box-sizing: border-box; }
     .clinic-form h2 { margin: 0 0 22px; color: #000; font-size: 52px; font-weight: 400; text-align: center; line-height: 1.15; }
@@ -88,7 +91,9 @@
     .clinic-quotes h3 { margin: 16px 0 0; text-align: right; }
     .clinic-footer { background: #012d5e; color: #fff; padding: 48px 20px 20px; }
     .clinic-footer-bar { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
-    .clinic-footer a { color: #fff; }
+    .clinic-footer p, .clinic-footer li, .clinic-footer a, .clinic-footer strong { color: #fff; }
+    .clinic-social { display: flex; gap: 12px; list-style: none; margin: 8px 0 0; padding: 0; }
+    .clinic-social .mdi, .clinic-social .mdi:before { color: rgb(73, 157, 255); font-size: 24px; line-height: 1; font-family: "Material Design Icons"; }
     .clinic-footer ul { list-style: none; margin: 14px 0 0; padding: 0; }
     .clinic-footer li { margin: 6px 0; }
     .clinic-copy { margin: 18px auto 0; max-width: 1120px; color: #fff; font-size: 13px; }
@@ -242,26 +247,46 @@
                 <img src="{{ template_asset('img/clinic/doctor1.jpg') }}?v=2" alt="Dr. Juan Anato">
                 <h3>Dr. Juan Anato</h3>
                 <p>Cardiologists</p>
+                <ul class="clinic-doc-social">
+                    <li><a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a></li>
+                    <li><a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a></li>
+                    <li><a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
+                </ul>
             </article>
             <article>
                 <img src="{{ template_asset('img/clinic/doctor4.jpg') }}?v=2" alt="Dr. Bertha Farmer">
                 <h3>Dr. Bertha Farmer</h3>
                 <p>Dental Specialist</p>
+                <ul class="clinic-doc-social">
+                    <li><a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a></li>
+                    <li><a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a></li>
+                    <li><a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
+                </ul>
             </article>
             <article>
                 <img src="{{ template_asset('img/clinic/doctor3.jpg') }}?v=2" alt="Dr. Jonathon Deo">
                 <h3>Dr. Jonathon Deo</h3>
                 <p>Psychologist</p>
+                <ul class="clinic-doc-social">
+                    <li><a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a></li>
+                    <li><a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a></li>
+                    <li><a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
+                </ul>
             </article>
             <article>
                 <img src="{{ template_asset('img/clinic/doctor2.jpg') }}?v=2" alt="Dr. Nell Robertson">
                 <h3>Dr. Nell Robertson</h3>
                 <p>Gastroenterologists</p>
+                <ul class="clinic-doc-social">
+                    <li><a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a></li>
+                    <li><a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a></li>
+                    <li><a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
+                </ul>
             </article>
         </div>
     </section>
 
-    <section class="clinic-form" id="reserve" style="background-image: url('{{ template_asset('img/clinic/2.jpg') }}?v=2');">
+    <section class="clinic-form" id="reserve">
         <div class="clinic-form-copy">
             <h2><span>Request a</span> <span>Reservation</span></h2>
             <form class="clinic-fields" action="#reserve" method="get">
@@ -367,6 +392,11 @@
                 <p>Email</p>
                 <p><a href="mailto:mail@yourcompany.com">mail@yourcompany.com</a></p>
                 <p>Social</p>
+                <ul class="clinic-social">
+                    <li><a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook"></i></a></li>
+                    <li><a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter"></i></a></li>
+                    <li><a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin"></i></a></li>
+                </ul>
             </div>
             <div>
                 <p>California</p>
