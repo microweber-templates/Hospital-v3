@@ -65,7 +65,7 @@
     .clinic-doc-social .mdi, .clinic-doc-social .mdi:before { color: rgb(59, 193, 244); font-size: 40px; line-height: 1; font-family: "Material Design Icons"; }
     .clinic-social { display: flex; gap: 12px; justify-content: center; }
     .clinic-social a { color: #012d5e; }
-    .clinic-form { color: #000; background: #123 center bottom / cover no-repeat fixed; position: relative; padding: 250px 20px; }
+    .clinic-form { color: #000; background: #123 center bottom / cover no-repeat scroll; position: relative; padding: 250px 20px; }
     .clinic-form::before { content: none; }
     .clinic-form-copy { position: relative; z-index: 1; max-width: 1139px; margin: 0 auto; background: #fff; padding: 48px 40px 64px; box-sizing: border-box; }
     .clinic-form h2 { margin: 0 0 22px; color: #000; font-size: 52px; font-weight: 400; text-align: center; line-height: 1.15; }
@@ -288,7 +288,7 @@
 
     <section class="clinic-form" id="reserve" style="background-image: url('{{ template_asset('img/clinic/2.jpg') }}?v=3');">
         <div class="clinic-form-copy">
-            <h2><span>Request a</span> <span>Reservation</span></h2>
+            <h2><span>Make An</span> <span>Appointment</span></h2>
             <form class="clinic-fields" action="#reserve" method="get">
                 <div class="wide">
                     <label for="clinic-name">Full Name</label>
