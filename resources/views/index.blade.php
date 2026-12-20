@@ -424,4 +424,40 @@
         window.scrollTo(0, 0);
     });
 </script>
+<script>
+/* mw-menu-close */
+(function () {
+    var root = document.querySelector('.clinic-header');
+    var btn = document.querySelector('.clinic-burger');
+    var nav = document.querySelector('.clinic-nav');
+    if (!root || !nav) return;
+    function isOpen() { return root.classList.contains('is-open'); }
+    function closeMenu() {
+        root.classList.remove('is-open');
+        if (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Menu');
+        }
+    }
+    root.addEventListener('click', function (event) {
+        if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', function (event) {
+        if (!isOpen()) return;
+        if (root.contains(event.target)) return;
+        closeMenu();
+    });
+    if (btn) {
+        btn.addEventListener('click', function () {
+            var open = isOpen();
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        });
+    }
+})();
+</script>
+
 @endsection
