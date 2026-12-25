@@ -151,7 +151,7 @@
 
     <section class="clinic-hero" id="about" style="background-image: url('{{ template_asset('img/clinic/solen-feyissa-jgmbzypofpc-unsplash.jpg') }}?v=2');">
         <div class="clinic-hero-copy">
-            <h1>We are providing best and<br>affordable <span>heath care</span>.</h1>
+            <h1>We are providing best and<br>affordable <span>health care</span>.</h1>
             <p>Describe your company and services with few words and explain why you are the best choice.</p>
             <a class="clinic-btn" href="#features">Learn More</a>
             <p class="clinic-loc"><i class="mw-micon-Location-2" aria-hidden="true"></i> London, Main Steed 1</p>
