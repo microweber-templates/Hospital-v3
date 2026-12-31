@@ -152,7 +152,7 @@
     <section class="clinic-hero" id="about" style="background-image: url('{{ template_asset('img/clinic/solen-feyissa-jgmbzypofpc-unsplash.jpg') }}?v=2');">
         <div class="clinic-hero-copy">
             <h1>We are providing best and<br>affordable <span>health care</span>.</h1>
-            <p>Describe your company and services with few words and explain why you are the best choice.</p>
+            <p>From everyday checkups to specialist treatment, our doctors put your health and comfort first &mdash; trusted medical care close to home.</p>
             <a class="clinic-btn" href="#features">Learn More</a>
             <p class="clinic-loc"><i class="mw-micon-Location-2" aria-hidden="true"></i> London, Main Steed 1</p>
         </div>
@@ -160,7 +160,7 @@
 
     <section class="clinic-features" id="features">
         <h2>Professional Medicine</h2>
-        <p class="clinic-lead">I can change any and everything in my life by simply changing myself. This puts me in the driving seat of my life and makes</p>
+        <p class="clinic-lead">Experienced physicians, modern facilities and a caring team working together to keep you and your family healthy, year after year.</p>
         <div class="clinic-grid">
             <article class="clinic-card">
                 <div class="clinic-icon" aria-hidden="true"><i class="mw-micon-Doctor"></i></div>
